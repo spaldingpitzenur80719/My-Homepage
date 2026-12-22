@@ -40,6 +40,8 @@
 
         {% if post.collection == 'teaching' %}
           <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
+        {% elsif post.collection == 'publications' and post.venue contains 'Accepted at ' %}
+          <p><i>{{ post.venue }}</i></p>
         {% elsif post.collection == 'publications' %}
           <p>Published in <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif post.date %}
@@ -56,22 +58,24 @@
       <p>Recommended citation: {{ post.citation }}</p>
     {% endif %}
     
-    {% if post.paperurl or post.slidesurl or post.bibtexurl or post.codeurl %}
+    {% if post.paperurl or post.slidesurl or post.bibtexurl or post.codeurl or post.code_status %}
       <p>
         {% if post.paperurl %}
           <a href="{{ post.paperurl }}">Download Paper</a>
-          {% if post.slidesurl or post.bibtexurl or post.codeurl %} | {% endif %}
+          {% if post.slidesurl or post.bibtexurl or post.codeurl or post.code_status %} | {% endif %}
         {% endif %}
         {% if post.slidesurl %}
           <a href="{{ post.slidesurl }}">Download Slides</a>
-          {% if post.bibtexurl or post.codeurl %} | {% endif %}
+          {% if post.bibtexurl or post.codeurl or post.code_status %} | {% endif %}
         {% endif %}
         {% if post.bibtexurl %}
           <a href="{{ post.bibtexurl }}">Download Bibtex</a>
-          {% if post.codeurl %} | {% endif %}
+          {% if post.codeurl or post.code_status %} | {% endif %}
         {% endif %}
         {% if post.codeurl %}
           <a href="{{ post.codeurl }}">GitHub</a>
+        {% elsif post.code_status %}
+          Code: {{ post.code_status | escape }}
         {% endif %}
       </p>
     {% endif %}
